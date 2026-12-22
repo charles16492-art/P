@@ -3,7 +3,7 @@ name: Build APK
 on:
   push:
     paths:
-      - project.zip
+      - project2.zip
   workflow_dispatch:
 
 permissions:
@@ -16,10 +16,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Unzip project.zip
+      - name: Unzip project2.zip
         run: |
           mkdir -p work
-          unzip -q project.zip -d work
+          unzip -q project2.zip -d work
           if [ -f work/settings.gradle.kts ]; then
             echo "BUILD_DIR=work" >> "$GITHUB_ENV"
           else
